@@ -9,6 +9,16 @@ Hold `Ctrl`, tap `Q` to cycle through tabs, release to switch — exactly the wa
 
 ---
 
+## Showcase website
+
+The interactive landing page lives in [`site/`](site/) and runs without a build step. From the project root, run `python3 -m http.server 4173 --directory site` and open [the local preview](http://localhost:4173/). Deploy `site/` as the document root for static hosting.
+
+The browser demo opens on Storybook with Figma as the previously visited tab. Storybook, Notion and MDN use public live embeds. The other tabs use local interactive design, motion and font specimens in `site/site-assets/`. Hold Ctrl and tap Q, or click the prompt beside “Switch by sight,” to open the redesigned switcher. Press / to search the six workspace tabs by title or URL. The opening animation runs locally, while the embedded websites require an internet connection.
+
+The extension source lives in [`extension/`](extension/). The site ships its own copies of `theme.js`, `theme.css`, `overlay.css`, and the two icons used in the demo. When those assets change in the extension, copy them into `site/` and refresh the download at `site/site-assets/TabTab.zip`.
+
+---
+
 ## Features
 
 - **Hold-to-cycle workflow** — Hold `Ctrl`, tap `Q` repeatedly to cycle forward through tabs. Release `Ctrl` to land. One tap jumps straight to your previous tab, mirroring `Cmd+Tab` muscle memory.
@@ -44,7 +54,7 @@ TabTab is not yet on the Chrome Web Store. You can load it as an unpacked extens
    ```
 2. Open `chrome://extensions` in Chrome.
 3. Enable **Developer mode** (toggle in the top-right corner).
-4. Click **Load unpacked** and select the folder containing `manifest.json`.
+4. Click **Load unpacked** and select the [`extension/`](extension/) folder containing `manifest.json`.
 5. Press `Ctrl+Q` on any page to open TabTab.
 
 > **Mac users:** The shortcut is also `Ctrl+Q` (not `Cmd+Q`). Chrome reserves `Cmd+Tab` for macOS app switching — see [Chrome limitations](#chrome-limitations) below.
@@ -136,7 +146,7 @@ Issues and pull requests are welcome. If you find a bug or have a feature idea, 
 
 1. Fork the repository.
 2. Create a branch: `git checkout -b feature/your-feature-name`
-3. Make your changes and test by loading the extension unpacked.
+3. Make your changes and test by loading `extension/` unpacked.
 4. Open a pull request against `main`.
 
 There is no build step — just edit the source files and reload the extension at `chrome://extensions`.

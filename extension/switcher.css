@@ -1,0 +1,11 @@
+#ts-window {
+  margin: 0;
+  background: var(--ts-panel);
+}
+#ts-window .ts-panel {
+  width: min(1400px, 100%);
+  height: 100dvh;
+  margin: auto;
+}
+#ts-window .ts-grid { flex: 1; }
+#ts-window #empty { padding: 28px; color: var(--ts-muted); text-align: center; }

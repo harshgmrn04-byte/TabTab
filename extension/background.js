@@ -234,8 +234,8 @@ async function openSwitcher({ cycleExistingOverlay = false } = {}) {
   ]);
   try {
     // Static scripts cover new pages; inject on demand so already-open tabs work too.
-    await chrome.scripting.insertCSS({ target: { tabId: active.id }, files: ["overlay.css"] });
-    await chrome.scripting.executeScript({ target: { tabId: active.id }, files: ["overlay.js"] });
+    await chrome.scripting.insertCSS({ target: { tabId: active.id }, files: ["theme.css", "overlay.css"] });
+    await chrome.scripting.executeScript({ target: { tabId: active.id }, files: ["theme.js", "overlay.js"] });
     await chrome.tabs.sendMessage(active.id, { type: "show-overlay", windowId: current.id, tabs, releaseKeys, releaseAction });
   } catch {
     // Chrome internal pages do not permit content scripts, so retain a usable fallback.
@@ -279,24 +279,30 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 async function getTabsForSwitcher(windowId) {
   await hydratePreviewCache();
   await hydrateHistoryCache();
-  const tabs = await chrome.tabs.query({ windowId });
+  const [tabs, { tabOrder }] = await Promise.all([
+    chrome.tabs.query({ windowId }),
+    chrome.storage.sync.get({ tabOrder: "mru" })
+  ]);
   const active = tabs.find((tab) => tab.active);
   if (active?.id) await rememberTab(windowId, active.id);
 
-  const history = historyByWindow.get(windowId) || [];
-  const priority = new Map(history.map((id, index) => [id, index]));
-  return tabs
-    .sort((a, b) => (priority.get(a.id) ?? 9999) - (priority.get(b.id) ?? 9999) || a.index - b.index)
-    .map((tab) => ({
-      id: tab.id,
-      title: tab.title || "Untitled tab",
-      url: tab.url || "",
-      favIconUrl: tab.favIconUrl || "",
-      active: tab.active,
-      preview: previews.get(previewKey(windowId, tab.id))?.url === (tab.url || "")
-        ? previews.get(previewKey(windowId, tab.id)).preview
-        : null
-    }));
+  if (tabOrder === "browser") {
+    tabs.sort((a, b) => a.index - b.index);
+  } else {
+    const history = historyByWindow.get(windowId) || [];
+    const priority = new Map(history.map((id, index) => [id, index]));
+    tabs.sort((a, b) => (priority.get(a.id) ?? 9999) - (priority.get(b.id) ?? 9999) || a.index - b.index);
+  }
+  return tabs.map((tab) => ({
+    id: tab.id,
+    title: tab.title || "Untitled tab",
+    url: tab.url || "",
+    favIconUrl: tab.favIconUrl || "",
+    active: tab.active,
+    preview: previews.get(previewKey(windowId, tab.id))?.url === (tab.url || "")
+      ? previews.get(previewKey(windowId, tab.id)).preview
+      : null
+  }));
 }
 
 async function getConfiguredReleaseKeys() {

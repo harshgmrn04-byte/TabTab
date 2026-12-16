@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Switch Chrome tabs by sight. Try TabTab’s recent-tab switcher in a six-tab design workspace and a shortcut you can change.">
+  <title>TabTab — Alt-Tab for Chrome</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="preload" href="site-assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="overlay.css">
+  <link rel="stylesheet" href="site.css?v=studio3">
+  <link rel="stylesheet" href="showcase.css?v=gallery1">
+  <script src="showcase.js?v=gallery1" defer></script>
+  <script src="theme.js?v=appearance1" defer></script>
+  <script src="site.js?v=studio3" defer></script>
+</head>
+<body>
+  <a class="skip" href="#features">Skip to live demo</a>
+  <header class="dock" id="dock">
+    <nav aria-label="Main navigation" class="island">
+      <a class="brand" href="#top"><img src="icons/icon48.png" width="32" height="32" alt="">TabTab</a>
+      <div class="nav-links"><a href="#features">Features</a><a href="https://github.com/harshgmrn04-byte/TabTab">GitHub</a></div>
+      <a href="site-assets/TabTab.zip" class="get" download data-download><span class="dl-icon" aria-hidden="true">↓</span> Get TabTab</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="headline">
+      <div class="film" id="film" data-phase="page" data-site="wiki">
+        <div class="sequence" aria-hidden="true">
+          <div class="film-window">
+            <div class="film-bar"><i></i><i></i><i></i><span id="film-address">wikipedia.org</span></div>
+            <div class="film-pages">
+              <div class="film-card wiki chosen" data-card="wiki"><div class="art"><span class="wiki-w">W</span><b>Wikipedia</b><small>The Free Encyclopedia</small></div><span class="film-label">Wikipedia</span></div>
+              <div class="film-card book" data-card="book"><div class="art"><small>MARY SHELLEY</small><b>Frankenstein</b><i>or, The Modern Prometheus</i><span class="ornament">❦</span></div><span class="film-label">Gutenberg</span></div>
+              <div class="film-card map" data-card="map"><div class="art"><span class="river"></span><span class="pin"></span><b>London</b></div><span class="film-label">OpenStreetMap</span></div>
+            </div>
+          </div>
+          <div class="keys"><kbd>ctrl</kbd><kbd>Q</kbd></div>
+        </div>
+        <button class="film-toggle" id="film-toggle" aria-label="Pause opening animation"><span aria-hidden="true">Ⅱ</span></button>
+        <span class="sr">Animated demonstration. Hold Ctrl and tap Q to see recent tabs, then release Ctrl to switch.</span>
+      </div>
+      <h1 id="headline">27 tabs open.<br><em>Where’s that one?</em></h1>
+      <p>Hold Ctrl and tap Q to see your recent Chrome tabs. Release to switch.</p>
+      <div class="actions"><a class="get" href="site-assets/TabTab.zip" download data-download>Get TabTab</a><a class="secondary" href="#features">Try it live</a></div>
+    </section>
+    <section class="workbench wrap" id="features" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">Switch by sight.</h2>
+        <button id="preview-toggle" aria-expanded="false" aria-controls="desk" aria-keyshortcuts="Control+Q">Hold <kbd>Ctrl</kbd> and tap <kbd>Q</kbd> to see the magic.</button>
+      </div>
+      <div class="browser" id="demo">
+        <div class="bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div id="tabs" role="group" aria-label="Demo tabs"></div>
+          <button id="add" aria-label="Restore a closed demo tab" title="Restore a closed tab" hidden>+</button>
+        </div>
+        <div class="addressbar">
+          <span id="address"></span>
+          <button id="toolbar-switcher" aria-label="Toggle tab previews" aria-controls="desk" aria-expanded="false" title="Tab previews (Ctrl + Q)"><img src="icons/icon32.png" alt="" width="18" height="18"></button>
+        </div>
+        <div class="desk" id="desk">
+          <div id="workspace-pages"></div><div class="frame-panel" hidden>
+            <div class="ts-panel">
+              <div class="ts-header"><span class="ts-count" id="count">6</span><b class="ts-title">Your tabs</b></div>
+              <div id="sites" class="ts-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template id="workspace-art">
+        <div data-art="story"><small>COMPONENTS</small><b>Button</b><div class="art-buttons"><i>Primary</i><i>Secondary</i></div></div>
+        <div data-art="figma"><div class="art-board"><b>Design<br>system</b></div><div class="art-board mini"></div></div>
+        <div data-art="notion"><b>Creator Hub</b><small>☑ Content calendar</small><small>☐ Review next draft</small></div>
+        <div data-art="mdn"><b>CSS Grid</b><code>display: grid;</code><div class="art-cells"></div></div>
+        <div data-art="pen"><code>.button:hover {<br>　transition: .3s;<br>}</code><i>Hover me</i></div>
+        <div data-art="fonts"><b>Aa</b><small>Bricolage Grotesque</small></div>
+      </template>
+      <div class="showcase" id="showcase" role="region" aria-label="TabTab features">
+        <article class="native-story" data-scene="native" data-palette="violet" aria-labelledby="native-title">
+          <div class="native-landscape" aria-hidden="true">
+            <img class="land-violet" src="vestrahorn.jpg" width="1480" height="987" loading="lazy" alt="">
+            <img class="land-sage" src="site-assets/forest.jpg" loading="lazy" alt="">
+            <img class="land-sand" src="site-assets/monument-valley.jpg" loading="lazy" alt="">
+          </div>
+          <div class="story-copy">
+            <h2 id="native-title">Feels native <br>to Chrome.</h2>
+            <p>Choose one of 15 Chrome-style palettes. The preview cards and the highlight around your selected tab change together.</p>
+            <div class="palette-controls" role="group" aria-label="Preview an overlay palette">
+              <button type="button" data-palette-choice="violet" aria-label="Violet" aria-pressed="true"></button>
+              <button type="button" data-palette-choice="sage" aria-label="Sage" aria-pressed="false"></button>
+              <button type="button" data-palette-choice="sand" aria-label="Sand" aria-pressed="false"></button>
+              <span class="palette-name">Violet</span>
+            </div>
+          </div>
+          <div class="native-sample" aria-hidden="true">
+            <div class="sample-bar"><span class="sample-count">3</span>Your tabs</div>
+            <div class="sample-pages" data-pictures="native"></div>
+          </div>
+        </article>
+
+        <article class="small-story search-story" data-scene="search" aria-labelledby="search-title">
+          <div class="story-copy">
+            <h3 id="search-title">Find it with a word.</h3>
+            <p>Press <kbd>/</kbd> in the switcher to filter your open tabs by title or URL.</p>
+          </div>
+          <div class="search-example">
+            <label class="sample-field"><span class="lens" aria-hidden="true"></span><input type="search" placeholder="Search these tabs" aria-label="Search example tabs by title or URL" autocomplete="off" spellcheck="false"></label>
+            <div class="sample-results" data-pictures="search"></div>
+            <p class="sample-empty" hidden>No matching tabs</p>
+          </div>
+        </article>
+
+        <article class="small-story order-story" data-scene="order" aria-labelledby="order-title">
+          <div class="story-copy">
+            <h3 id="order-title">Put your tabs in order.</h3>
+            <p>Bring recent tabs to the front, or follow your browser’s left-to-right tab order.</p>
+          </div>
+          <div class="order-prints" data-pictures="order" aria-hidden="true"></div>
+          <div class="story-switch" role="group" aria-label="Preview tab order">
+            <button type="button" data-order="recent" aria-pressed="true">Most recent</button>
+            <button type="button" data-order="browser" aria-pressed="false">Tab strip</button>
+          </div>
+        </article>
+
+        <article class="keyboard-story" data-scene="keys" data-release="switch" aria-labelledby="timing-title">
+          <div class="story-copy">
+            <h3 id="timing-title">Custom shortcut.<br>Your timing.</h3>
+            <p>Start with Ctrl + Q, or assign your own combination in Chrome’s extension shortcuts. Release to switch immediately, or keep the previews open until you pick a tab.</p>
+            <div class="story-switch" role="group" aria-label="Preview key release behavior">
+              <button type="button" data-release-choice="switch" aria-pressed="true">Switch on release</button>
+              <button type="button" data-release-choice="stay" aria-pressed="false">Keep open</button>
+            </div>
+          </div>
+          <div class="gesture-example" aria-hidden="true">
+            <div class="gesture-pages" data-pictures="keys"></div>
+            <div class="gesture-keys"><kbd>ctrl</kbd><kbd>Q</kbd></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><div class="footer-grid">
+      <div class="footer-brand"><a class="brand" href="#top"><img src="icons/icon48.png" width="30" height="30" alt="">TabTab</a><p>A visual tab switcher for Chrome.</p></div>
+      <div><h3>Product</h3><a href="#features">Features</a><a href="site-assets/TabTab.zip" download data-download>Download</a></div>
+      <div><h3>Resources</h3><button data-guide>Installation guide</button><a href="https://github.com/harshgmrn04-byte/TabTab#changing-the-shortcut">Shortcut settings</a></div>
+      <div><h3>Project</h3><a href="https://github.com/harshgmrn04-byte/TabTab">GitHub</a><a href="https://github.com/harshgmrn04-byte/TabTab/issues">Report an issue</a></div>
+    </div><div class="footline"><span>TabTab for Chrome</span><span>Version 1.2.1</span></div></div>
+    <div class="wordmark" aria-hidden="true">TabTab</div>
+  </footer>
+  <dialog id="install" aria-labelledby="install-title"><button id="close-guide" aria-label="Close guide">×</button><img src="icons/icon48.png" width="42" height="42" alt=""><h2 id="install-title">Install TabTab</h2><ol><li>Unzip the extension download.</li><li>Go to <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</li><li>Choose <strong>Load unpacked</strong> and select the folder containing <code>manifest.json</code>.</li></ol><a class="secondary" href="site-assets/TabTab.zip" download>Download ZIP</a></dialog>
+</body>
+</html>
