@@ -1,3 +1,5 @@
+tabTabAppearance.mount(document.body, document.querySelector("#palette"));
+
 const shortcut = document.querySelector("#shortcut");
 chrome.commands.getAll().then((commands) => {
   const command = commands.find((item) => item.name === "open-switcher");
@@ -19,6 +21,16 @@ releaseRadios.forEach((r) => r.addEventListener("change", () => {
   chrome.storage.sync.set({ releaseAction: r.value });
 }));
 
+const tabOrderRadios = document.querySelectorAll("input[name='tabOrder']");
+function showTabOrder(value) {
+  const order = value === "browser" ? "browser" : "mru";
+  tabOrderRadios.forEach((radio) => { radio.checked = radio.value === order; });
+}
+chrome.storage.sync.get({ tabOrder: "mru" }).then(({ tabOrder }) => showTabOrder(tabOrder));
+tabOrderRadios.forEach((radio) => radio.addEventListener("change", () => {
+  chrome.storage.sync.set({ tabOrder: radio.value });
+}));
+
 const captureBtn = document.querySelector("#captureAll");
 const captureStatus = document.querySelector("#captureStatus");
 
@@ -38,6 +50,7 @@ function updateCaptureUI({ capturing, lastCapturedAt }) {
 chrome.storage.local.get({ capturing: false, lastCapturedAt: null }, updateCaptureUI);
 
 chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "sync" && changes.tabOrder) showTabOrder(changes.tabOrder.newValue);
   if (area !== "local") return;
   chrome.storage.local.get({ capturing: false, lastCapturedAt: null }, updateCaptureUI);
 });

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TabTab settings</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body id="ts-settings">
+    <header class="app-bar">
+      <span class="tab-mark" aria-hidden="true"></span>
+      <span>TabTab</span>
+    </header>
+    <main>
+      <h1>Settings</h1>
+      <section aria-labelledby="appearance">
+        <h2 id="appearance">Appearance</h2>
+        <div class="appearance-card">
+          <div class="sample" aria-label="Tab switcher color preview" role="img">
+            <div class="sample-window" aria-hidden="true">
+              <div class="sample-heading"><b>4</b> Your tabs</div>
+              <div class="sample-grid">
+                <i></i><i class="highlight"></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+          <div class="palette" id="palette">
+            <div class="setting-title">Theme color <span class="ts-color-name"></span></div>
+            <p>Choose a color to match your Chrome theme.</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="tab-order">
+        <h2 id="tab-order">Tab order</h2>
+        <fieldset class="group" aria-labelledby="tab-order">
+          <label class="choice">
+            <input type="radio" name="tabOrder" value="mru" checked>
+            <span><strong>Most recently used</strong><small>Show the tabs you visited most recently first.</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tabOrder" value="browser">
+            <span><strong>Browser tab order</strong><small>Match the left-to-right order of tabs in this window.</small></span>
+          </label>
+        </fieldset>
+      </section>
+      <section aria-labelledby="keyboard">
+        <h2 id="keyboard">Keyboard</h2>
+        <div class="group">
+          <div class="row shortcut-row">
+            <div>
+              <h3>Open tab switcher</h3>
+              <p>Set your shortcut in Chrome’s shortcut manager.</p>
+            </div>
+            <kbd id="shortcut">Loading…</kbd>
+            <button id="change" type="button">Change shortcut</button>
+          </div>
+          <fieldset>
+            <legend>When you release the modifier key</legend>
+            <label class="choice">
+              <input type="radio" name="releaseAction" value="switch">
+              <span><strong>Switch immediately</strong><small>Go straight to the selected tab.</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="releaseAction" value="browse">
+              <span><strong>Keep switcher open</strong><small>Click a tab or press Enter to switch. Press Esc to dismiss.</small></span>
+            </label>
+          </fieldset>
+        </div>
+      </section>
+      <section aria-labelledby="previews">
+        <h2 id="previews">Tab previews</h2>
+        <div class="group row">
+          <div>
+            <h3>Refresh screenshots</h3>
+            <p>Chrome will briefly visit each open tab to capture its preview.</p>
+            <span id="captureStatus" role="status"></span>
+          </div>
+          <button id="captureAll" type="button">Capture now</button>
+        </div>
+      </section>
+    </main>
+    <script src="theme.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

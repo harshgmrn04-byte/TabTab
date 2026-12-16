@@ -1,0 +1,74 @@
+:is(#tab-switcher-overlay, #ts-window, #ts-settings) {
+  --ts-container: #1f467e;
+  --ts-accent: #abc7ff;
+  --ts-neutral: #6e778a;
+  --ts-back: color-mix(in srgb, var(--ts-card) 38%, #080c12);
+  --ts-panel: color-mix(in srgb, var(--ts-card) 52%, #070c13);
+  /* Lower the neutral swatch to the dark toolbar tone (#333c4e for Blue). */
+  --ts-card: rgb(from var(--ts-neutral) calc(r - 59) calc(g - 59) calc(b - 60));
+  --ts-well: color-mix(in srgb, var(--ts-neutral) 14%, #10151a);
+  --ts-line: color-mix(in srgb, var(--ts-neutral) 54%, #171b21);
+  --ts-text: color-mix(in srgb, var(--ts-neutral) 10%, #fcfdff);
+  --ts-muted: color-mix(in srgb, var(--ts-neutral) 44%, #eceff5);
+  --ts-ink: color-mix(in srgb, var(--ts-container) 55%, #090d13);
+  color-scheme: dark;
+  color: var(--ts-text);
+  font: 400 14px/1.45 Roboto, "Google Sans Text", Arial, sans-serif;
+  text-align: start;
+  letter-spacing: normal;
+
+  & .ts-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 6px;
+  }
+  & .ts-swatch {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    min-height: 40px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--ts-well);
+    cursor: pointer;
+  }
+  & .ts-swatch:hover { background: var(--ts-line); }
+  & .ts-swatch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & .ts-disk {
+    position: relative;
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: conic-gradient(var(--top) 0 25%, var(--neutral) 25% 50%, var(--accent) 50% 75%, var(--top) 75%);
+  }
+  & .ts-swatch input:checked + .ts-disk::after {
+    content: "✓";
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    color: #13171d;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--ts-well);
+    font: 700 12px/1 Arial, sans-serif;
+  }
+  & .ts-swatch:has(:focus-visible), & button:focus-visible, & .ts-card:focus-visible {
+    outline: 2px solid var(--ts-accent);
+    outline-offset: 2px;
+  }
+}

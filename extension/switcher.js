@@ -6,15 +6,16 @@ const tabCount = document.querySelector("#tabCount");
 let tabs = [];
 let selectedIndex = 0;
 
-document.querySelector("#dismiss").addEventListener("click", () => window.close());
+const search = tabTabAppearance.addSwitcherControls(document.body, document.querySelector(".ts-header"), () => window.close());
 
 async function loadTabs() {
   tabs = await chrome.runtime.sendMessage({ type: "get-tabs", windowId: targetWindowId });
   tabCount.textContent = tabs.length;
   empty.hidden = tabs.length > 0;
-  // The most recently used tab is first; start on the next one, mirroring Cmd+Tab.
-  selectedIndex = tabs.length > 1 ? 1 : 0;
+  const currentIndex = Math.max(0, tabs.findIndex((tab) => tab.active));
+  selectedIndex = tabs.length > 1 ? (currentIndex + 1) % tabs.length : 0;
   render();
+  if (selectedIndex > 1) grid.children[selectedIndex]?.scrollIntoView({ block: "nearest", behavior: "instant" });
 }
 
 function hostname(url) {
@@ -29,31 +30,43 @@ function titleInitial(title) {
 function render() {
   grid.replaceChildren(...tabs.map((tab, index) => {
     const card = document.createElement("article");
-    card.className = `tab-card${index === selectedIndex ? " selected" : ""}${tab.active ? " active" : ""}`;
+    card.className = `ts-card${index === selectedIndex ? " ts-selected" : ""}`;
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `Switch to ${tab.title}`);
     card.addEventListener("mouseenter", () => { selectedIndex = index; updateSelected(); });
     card.addEventListener("click", () => activate(tab.id));
-    card.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") activate(tab.id); });
+    card.addEventListener("keydown", (event) => {
+      if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        event.stopPropagation();
+        activate(tab.id);
+      }
+    });
 
     const title = document.createElement("div");
-    title.className = "title";
+    title.className = "ts-card-head";
     if (tab.favIconUrl) {
       const icon = document.createElement("img");
-      icon.className = "favicon";
+      icon.className = "ts-favicon";
       icon.src = tab.favIconUrl;
       icon.alt = "";
       icon.addEventListener("error", () => icon.replaceWith(makeFallback(tab.title)));
       title.append(icon);
     } else title.append(makeFallback(tab.title));
     const name = document.createElement("span");
-    name.className = "name";
+    name.className = "ts-name";
     name.textContent = tab.title;
     title.append(name);
+    if (tab.active) {
+      const current = document.createElement("span");
+      current.className = "ts-current";
+      current.textContent = "Current";
+      title.append(current);
+    }
 
     const close = document.createElement("button");
-    close.className = "close-tab";
+    close.className = "ts-close";
     close.type = "button";
     close.textContent = "×";
     close.title = `Close ${tab.title}`;
@@ -61,7 +74,7 @@ function render() {
     close.addEventListener("click", (event) => { event.stopPropagation(); closeTab(tab.id); });
 
     const preview = document.createElement("div");
-    preview.className = "preview";
+    preview.className = "ts-preview";
     if (tab.preview) {
       const image = document.createElement("img");
       image.src = tab.preview;
@@ -69,12 +82,11 @@ function render() {
       preview.append(image);
     } else {
       const placeholder = document.createElement("div");
-      placeholder.className = "placeholder";
+      placeholder.className = "ts-placeholder";
       const domain = document.createElement("span");
-      domain.className = "placeholder-domain";
+      domain.className = "ts-domain";
       domain.textContent = hostname(tab.url);
-      const label = document.createElement("span");
-      label.className = "placeholder-label";
+      const label = document.createElement("small");
       label.textContent = "Preview available after visiting";
       placeholder.append(domain, label);
       preview.append(placeholder);
@@ -82,19 +94,20 @@ function render() {
     card.append(title, close, preview);
     return card;
   }));
+  search.update(tabs);
   updateSelected(false);
 }
 
 function makeFallback(title) {
   const fallback = document.createElement("span");
-  fallback.className = "fallback-icon";
+  fallback.className = "ts-icon";
   fallback.textContent = titleInitial(title);
   return fallback;
 }
 
 function updateSelected(scroll = true) {
   const cards = [...grid.children];
-  cards.forEach((card, index) => card.classList.toggle("selected", index === selectedIndex));
+  cards.forEach((card, index) => card.classList.toggle("ts-selected", index === selectedIndex));
   if (scroll) cards[selectedIndex]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
@@ -114,8 +127,11 @@ async function closeTab(tabId) {
 }
 
 document.addEventListener("keydown", (event) => {
+  if (search.handleKeydown(event)) return;
+  if (event.target.closest?.(".ts-quick")) return;
+  if (event.target.closest?.(".ts-tools") && (event.key === "Enter" || event.key === " ")) return;
   if (event.key === "Escape") { window.close(); return; }
-  if (!tabs.length) return;
+  if (search.active || !tabs.length) return;
   const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
   const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns };
   if (event.key in moves) {

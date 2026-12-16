@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Button motion · CodePen sample</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#252431;color:#efeaf5;font:14px system-ui}header{padding:15px 20px;border-bottom:1px solid #554d63}main{display:grid;grid-template-columns:1fr 1fr;min-height:220px}section{padding:20px}pre{font:clamp(10px,2vw,15px)/1.65 monospace;color:#d5bfff;white-space:pre-wrap}.result{display:grid;place-items:center;background:#ede6fa}button{background:#7454a6;color:white;border:0;border-radius:10px;padding:14px 22px;font:600 14px system-ui;transition:transform var(--time,300ms),box-shadow var(--time,300ms);cursor:pointer}button:is(:hover,:focus-visible){transform:translateY(-6px);box-shadow:0 10px 16px #53486550}button:active{transform:scale(.92)}label{font-size:12px}input{width:100%;accent-color:#c19bea}</style>
+<header>CodePen · Local motion sample</header><main><section><small>CSS</small><pre>.button:hover {
+  transform:
+    translateY(-6px);
+  transition: <output>300ms</output>;
+}</pre><label>Duration<input type="range" min="100" max="900" value="300" oninput="document.body.style.setProperty('--time',this.value+'ms');document.querySelector('output').value=this.value+'ms'"></label></section><section class="result"><button>Hover me</button></section></main></html>

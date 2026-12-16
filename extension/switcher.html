@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tab Switcher</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="overlay.css">
+    <link rel="stylesheet" href="switcher.css">
+  </head>
+  <body id="ts-window">
+    <main class="ts-panel" aria-label="Tab switcher">
+      <header class="ts-header">
+        <span class="ts-count" id="tabCount">0</span>
+        <h1 class="ts-title">Your tabs</h1>
+      </header>
+      <section id="tabs" class="ts-grid" aria-live="polite"></section>
+      <div id="empty" hidden>No tabs are available in this window.</div>
+    </main>
+    <script src="theme.js"></script>
+    <script src="switcher.js"></script>
+  </body>
+</html>
