@@ -32,6 +32,33 @@ addEventListener('resize', measureIsland);
 document.fonts.ready.then(measureIsland);
 measureIsland();
 
+const drift = $('.drift');
+let driftFrame = 0;
+let pointerX, pointerY;
+
+function moveDrift() {
+  driftFrame = 0;
+  drift.style.setProperty('--drift-x', pointerX + 'px');
+  drift.style.setProperty('--drift-y', pointerY + 'px');
+}
+
+function resetDrift() {
+  cancelAnimationFrame(driftFrame);
+  driftFrame = 0;
+  drift.style.removeProperty('--drift-x');
+  drift.style.removeProperty('--drift-y');
+}
+
+window.addEventListener('pointermove', event => {
+  if (motion.matches || event.pointerType === 'touch') return;
+  pointerX = event.clientX;
+  pointerY = event.clientY;
+  if (!driftFrame) driftFrame = requestAnimationFrame(moveDrift);
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', resetDrift);
+window.addEventListener('blur', resetDrift);
+motion.addEventListener('change', resetDrift);
+
 // A short DOM animation of the extension's hold, choose, release gesture.
 const film = $('#film');
 const filmToggle = $('#film-toggle');
